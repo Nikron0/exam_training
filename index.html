@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#204af5" />
-    <title>Зачёт · Господдержка предпринимательства</title>
+    <title>Зачёт · Мои предметы</title>
     <style>
       * {
         box-sizing: border-box;
@@ -958,6 +958,50 @@ main:is([aria-busy], :has(.hero)) {
   }
 }
 
+body:has(.terminal) nav,body:has(main[aria-busy]) nav,body:has(.platform-settings) nav{display:none}
+main:has(.terminal),main[aria-busy]{padding-top:32px}
+.terminal{position:relative;isolation:isolate;display:flex;align-items:center;min-height:180px;aspect-ratio:1080/268;margin-bottom:32px}
+.terminal h1{font-size:clamp(38px,5.1vw,68px);margin:0 0 3%;letter-spacing:-.055em}
+.airport{position:absolute;inset:0;width:100%;height:100%;color:var(--mark);z-index:-1}
+.board{border-radius:13px;overflow:hidden;border:1px solid var(--rule)}
+.board-head,.departure{display:grid;grid-template-columns:10% minmax(0,1.9fr) minmax(148px,1fr) 155px;align-items:center;gap:26px;padding:0 30px}
+.board-head{background:#191f2a;color:#fff;font-size:14px;height:48px}
+.dark .board-head{background:#292f39}
+.departure{width:100%;min-height:139px;padding-block:24px}
+.departure+.departure{border-top:1px solid var(--rule)}
+.departure:hover,.departure:focus-visible{background:var(--soft);color:var(--ink)}
+.departure:focus-visible{outline-offset:-4px}
+.flightNo{font-size:20px;font-weight:650;letter-spacing:.02em;white-space:nowrap;color:var(--mark);font-variant-numeric:tabular-nums}
+.discipline{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.035em;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+.completion{font-size:14px;display:grid;gap:10px;font-variant-numeric:tabular-nums}
+.meter{height:7px;display:flex;border-radius:4px;overflow:hidden;background:var(--rule);max-width:185px}
+.meter span{background:var(--mark)}
+.enter{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 15px;border-radius:9px;background:var(--blue);color:white;font-weight:550;font-size:15px}
+.departure:hover .enter{background:#123ed5}
+.recent{margin-top:42px}
+.boot .terminal{animation:paint .26s .05s both}
+.boot .board{animation:paint .28s .14s both}
+.boot .recent{animation:paint .28s .2s both}
+.boot .board:focus-within{animation:none}
+@media(max-width:950px){.board-head,.departure{gap:16px;padding-inline:20px;grid-template-columns:9% minmax(0,1fr) 150px 134px}.enter{padding:12px 8px;gap:5px}.flightNo{font-size:17px}}
+@media(max-width:760px){
+body:has(.terminal) header .wrap,body:has(main[aria-busy]) header .wrap,body:has(.platform-settings) header .wrap{padding-bottom:10px}
+main:has(.terminal),main[aria-busy]{padding-top:26px}
+.terminal{display:block;aspect-ratio:auto;min-height:0;margin-bottom:24px}
+.terminal h1{font-size:clamp(32px,9vw,46px);margin:0}
+.airport{position:relative;display:block;width:100%;height:clamp(118px,32vw,182px)}
+.board-head{display:none}
+.departure{padding:22px;display:flex;align-items:stretch;flex-direction:column;gap:17px}
+.flightNo{font-size:15px}
+.flightNo:before{content:"Рейс "}
+.discipline{font-size:clamp(20px,5.4vw,25px)}
+.meter{max-width:none}
+.enter{margin-top:5px;padding:14px;gap:12px}
+}
+@media(max-width:365px){.departure{padding:17px}.discipline{font-size:18px}}
+.skeleton i{display:none}
+.skeleton i:nth-child(2){display:block;width:100%;height:187px;border-radius:13px}
+@media(max-width:760px){.skeleton i:nth-child(2){height:260px}.airport{height:clamp(118px,32vw,200px)}}
 </style>
   <script>
 try{document.documentElement.classList.toggle("dark",JSON.parse(localStorage.getItem("exam.support.v1"))?.dark??matchMedia("(prefers-color-scheme: dark)").matches)}catch{}
@@ -966,7 +1010,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
   <body>
     <header>
       <div class="wrap flex">
-        <button class="brand" onclick="go('home')">
+        <button class="brand" aria-label="Зачёт · Мои предметы" onclick="go('platform')">
           <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
             <path
               d="M1 6H19L15 12H1ZM1 15H13L9 21H1ZM3 24H12L24 6H31L15 30H3Z"
@@ -2052,19 +2096,20 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
       function page(m, html) {
         clearInterval(clock);
         mode = m;
+        document.title="Зачёт · "+(m==="platform"?"Мои предметы":m==="settings"?"Настройки":"Господдержка предпринимательства");
         renderHeader();
         const first=main.hasAttribute("aria-busy")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
         const skeleton=first?main.querySelector(".skeleton"):null;
         main.classList.remove("boot");
         main.removeAttribute("aria-busy");
         main.innerHTML=html;
-        if(skeleton&&m==="home"){
+        if(skeleton&&m==="platform"){
           main.classList.add("boot");
           const deck=document.createElement("div");
           deck.className="loading";
           deck.append(skeleton);
           main.prepend(deck);
-          skeleton.style.setProperty("--h",main.querySelector(".hero").offsetHeight+"px");
+          skeleton.style.setProperty("--h",main.querySelector(".terminal").offsetHeight+"px");
           setTimeout(()=>{deck.remove();main.classList.remove("boot")},540)
         }
         scrollTo(0, 0);
@@ -2106,6 +2151,72 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
           "</div>"
         );
       }
+      const courses = [{
+        code: "ГП 01",
+        name: "Государственная поддержка предпринимательства",
+        screen: "home",
+        progress() {
+          const done = all.filter(n => finished(n) === 3).length;
+          return {done, total: all.length, started: !!(S.last || Object.keys(S.p).length || S.scores.length)};
+        }
+      }];
+      function departure(course) {
+        const {done, total, started} = course.progress();
+        return `<button class="departure" onclick="go('${course.screen}')">
+          <span class="flightNo">${course.code}</span>
+          <span class="discipline">${course.name}</span>
+          <span class="completion"><span>Готово ${done} из ${total} билетов</span><span class="meter"><span style="width:${100*done/total}%"></span></span></span>
+          <span class="enter">${started?"Продолжить":"Начать"} ${svg("arrow")}</span>
+        </button>`;
+      }
+      function platform() {
+        return `<section class="terminal">
+          <h1>Мои предметы</h1>
+          <svg class="airport" viewBox="0 0 1080 268" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+            <defs>
+              <pattern id="bays" width="17" height="27" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M1 0h15v12H1zM1 13h15v13H1z"/></pattern>
+              <pattern id="glass" width="9" height="20" patternUnits="userSpaceOnUse"><path fill="currentColor" d="M1 0h7v20H1z"/></pattern>
+              <g id="mast" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M0 0v-62m-6 2H6m-12 3H6"/><path stroke-width="4" d="M0 0v-20"/></g>
+              <g id="liner" fill="currentColor">
+                <path d="M-112 -8 -92 -7 -53 -4 76 -5Q92 -5 100 0L111 3Q115 7 105 9Q85 12 70 12H-51Q-79 12 -111 1L-115 -3Z"/>
+                <path d="M-103 -4 -122 -41 -112 -41 -78 -6M-77 -1 -123 -15 -127 -13 -108 -2M-5 -3 -48 -37 -39 -37 25 -4M22 7 -39 39 -56 39 -13 7"/>
+                <path d="M25 10v8M40 11v6" stroke="currentColor" stroke-width="3"/>
+                <path d="M14 16q12 -4 27 -3v13q-16 0 -27 -4ZM-53 16h17l-15 7h-5z"/>
+                <path d="M-67 1H70" stroke="var(--bg)" stroke-dasharray="1.6 3.4" stroke-width="2"/>
+                <path d="M87 -2l6 1 5 2h-11z" fill="var(--bg)"/>
+              </g>
+            </defs>
+            <g opacity=".11" fill="currentColor">
+              <path d="M0 260h190v-6h65v-4h39v-7h42v8h55v-12h43v-8h14v6h21v-13h12v-5h10v13h35v-4h44v8h31v-17h11v9h37v-19h12v4h11v-24h8v13h17v24h30v-13h9v-29h9v20h13v-11h7v8h49v-24h16v6h45v-20h15v18h36v-14h20v7h60v-13h25v106H0Z"/>
+            </g>
+            <g opacity=".38"><use href="#mast" x="540" y="260"/><use href="#mast" x="686" y="258"/><use href="#mast" x="794" y="240"/><use href="#mast" x="1045" y="211"/></g>
+            <path d="M15 242Q316 244 544 144" stroke="currentColor" opacity=".52" fill="none" stroke-width="1.4" stroke-dasharray="5 7"/>
+            <use href="#liner" transform="translate(665 89) rotate(-23) scale(.93)"/>
+            <g fill="currentColor">
+              <path d="M892 242l6 -122h32l8 122Z" opacity=".2"/>
+              <path d="M896 247l5 -127h8l-1 127M921 247l-2 -127h9l5 127Z"/>
+              <path d="M898 157h31v3h-31zm0 5h31v2h-31zM882 118h65l-11 13h-45zM878 110h73v5h-73zM882 86h65l-6 21h-53Z"/>
+              <path d="M891 88l4 19m7-19 2 19m10-19v19m12-19-2 19m13-19-4 19" stroke="var(--bg)" stroke-width="1.6"/>
+              <path d="M876 82l15-6h46l15 6zM897 74v-6h35v6z"/>
+              <path d="M902 69V50m17 18V29m-4 15h8m5 25V55M883 111V97m63 14V97" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M603 260v-14h97v-6h62v23z" opacity=".42"/>
+              <path d="M727 266v-32h200v32z" fill="url(#glass)" opacity=".55"/>
+              <path d="M707 226q46-1 83-12l77 11 39-2v7H716z"/>
+              <path d="M850 268v-56l230-17v73z" fill="var(--bg)"/>
+              <path d="M850 264v-49l230-16v65z" fill="url(#bays)" opacity=".75"/>
+              <path d="M818 212q144-13 262-48v30l-243 18zM846 235l234-9v5l-234 8zM0 264h1080v4H0z"/>
+              <path d="M852 214v49m66-53v53m66-58v58m66-61v61" stroke="currentColor" stroke-width="5"/>
+            </g>
+          </svg>
+        </section>
+        <section class="board" aria-label="Выбор предмета">
+          <div class="board-head" aria-hidden="true"><span>Рейс</span><span>Дисциплина</span><span>Прогресс</span></div>
+          ${courses.map(departure).join("")}
+        </section>
+        ${all.includes(S.last)?`<section class="recent"><h2>Последний билет</h2><div class="list">${ticketRow(S.last)}</div></section>`:""}`;
+      }
+
+      let platformSettings = false;
       function go(m) {
         if (
           mode === "exam" &&
@@ -2114,6 +2225,8 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         )
           return;
         let x = "";
+        if(m==="platform")return page(m,platform());
+        if(m==="settings"&&mode!=="settings")platformSettings=mode==="platform";
         if (m === "home") {
           let ok = all.filter((n) => finished(n) === 3).length;
           return page(
@@ -2264,7 +2377,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         }
         if (m === "settings")
           x =
-            back("home", "Обзор") +
+            (platformSettings ? '<div class="platform-settings">'+back("platform","Мои предметы")+"</div>" : back("home", "Обзор")) +
             '<h1>Настройки</h1><h3>Прогресс на этом устройстве</h3><div class="flex flow sp">' +
             btn("Скачать", "download()") +
             btn("Загрузить", "document.getElementById('file').click()") +
@@ -2843,7 +2956,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
             "primary",
           ) +
           " " +
-          btn("На главную", "go('home')");
+          btn("К обзору", "go('home')");
         $("#total").scrollIntoView();
       }
       function download() {
@@ -2879,13 +2992,13 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
           if (confirm("Заменить текущий прогресс данными файла?")) {
             S = { p: d.p, scores: d.scores, dark: !!d.dark };
             save();
-            go("home");
+            go(platformSettings?"platform":"home");
           }
         } catch {
           alert("Файл прогресса не распознан");
         }
       }
-      go("home");
+      go("platform");
     </script>
   </body>
 </html>
