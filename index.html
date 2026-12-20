@@ -159,7 +159,7 @@
       }
       main {
         padding: 52px 0 90px;
-        animation: open 0.24s ease;
+        
       }
       h1,
       h2,
@@ -227,81 +227,6 @@
       .back svg {
         margin-right: 5px;
         width: 17px;
-      }
-      .hero {
-        display: grid;
-        grid-template-columns: 1fr 306px;
-        align-items: center;
-        gap: 54px;
-        margin-bottom: 48px;
-      }
-      .hero h1 {
-        max-width: 720px;
-        margin: 0;
-      }
-      .ticket {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        background: var(--blue);
-        color: white;
-        border-radius: 13px;
-        width: 100%;
-        padding: 22px 24px;
-        min-height: 139px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: flex-start;
-        mask:
-          radial-gradient(
-              circle 8px at calc(100% - 65px) 0,
-              transparent 98%,
-              black
-            )
-            top/100% 51% no-repeat,
-          radial-gradient(
-              circle 8px at calc(100% - 65px) 100%,
-              transparent 98%,
-              black
-            )
-            bottom/100% 51% no-repeat;
-      }
-      .ticket:hover {
-        background: #153fdc;
-        color: white;
-        transform: translateY(-2px);
-      }
-      .ticket strong {
-        font-size: 23px;
-        letter-spacing: -0.04em;
-      }
-      .ticket span {
-        font-size: 14px;
-        color: #eef3ff;
-      }
-      .ticket aside svg {
-        width: 30px;
-        height: 30px;
-      }
-      .ticket aside {
-        position: absolute;
-        right: 0;
-        top: 10px;
-        bottom: 10px;
-        width: 66px;
-        border-left: 2px dashed #ffffff70;
-        display: grid;
-        place-items: center;
-      }
-      .ticket aside svg {
-        margin: 0;
-      }
-      .ticket .stripes {
-        align-self: flex-start;
-        width: 105px;
-        height: 20px;
-        margin-top: 16px;
       }
       .map {
         display: grid;
@@ -558,26 +483,7 @@
         color: var(--bad);
         text-align: center;
       }
-      @keyframes open {
-        from {
-          opacity: 0.55;
-          transform: translateY(4px);
-        }
-      }
       @media (max-width: 930px) {
-        .hero {
-          grid-template-columns: 1fr 245px;
-          gap: 22px;
-        }
-        .hero h1 {
-          font-size: 36px;
-        }
-        .ticket {
-          padding: 18px;
-        }
-        .ticket strong {
-          font-size: 19px;
-        }
         .cols {
           gap: 35px;
         }
@@ -612,21 +518,10 @@
         main {
           padding: 28px 0 64px;
         }
-        .hero,
         .cols {
           grid-template-columns: 1fr;
           gap: 25px;
           margin-bottom: 28px;
-        }
-        .hero h1 {
-          font-size: clamp(25px, 7.4vw, 37px);
-        }
-        .ticket {
-          min-height: 88px;
-          padding: 15px 20px;
-        }
-        .ticket .stripes {
-          display: none;
         }
         .map {
           grid-template-columns: repeat(10, 1fr);
@@ -689,7 +584,6 @@
         .brand {
           font-size: 21px;
         }
-        .hero h1,
         h1 {
           overflow-wrap: anywhere;
         }
@@ -700,25 +594,392 @@
           animation: none !important;
         }
       }
-    </style>
-  </head>
+html {
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+.brand svg {
+  height: 32px;
+  shape-rendering: geometricPrecision;
+}
+main:is([aria-busy], :has(.hero)) {
+  padding-top: 36px;
+}
+.hero {
+  --stub: 260px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  color: white;
+  background: #204bf3;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  right: calc(var(--stub) - 10px);
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  border-radius: 100%;
+  top: -10px;
+  z-index: 1;
+}
+.hero:after {
+  top: auto;
+  bottom: -10px;
+}
+.flight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px 34px;
+}
+.flight-type,
+.stats,
+.ticket {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 10px;
+}
+.flight-type svg {
+  transform: rotate(45deg);
+  width: 19px;
+  height: 19px;
+}
+.hero h1 {
+  font-size: clamp(30px, 3.32vw, 42px);
+  line-height: 1.07;
+  max-width: 75%;
+  letter-spacing: -0.043em;
+  margin: 28px 0 32px;
+  text-wrap: initial;
+}
+.stats {
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stats span + span {
+  border-left: 1px solid #ffffff65;
+  margin-left: 19px;
+  padding-left: 19px;
+  line-height: 1;
+}
+.jet {
+  position: absolute;
+  height: 100%;
+  width: 30%;
+  right: -0.5%;
+  top: 0;
+  z-index: -1;
+  opacity: 0.85;
+}
+.stub {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+  border-left: 2px dashed #ffffff73;
+  padding: 28px;
+}
+.stripes {
+  width: 93%;
+  height: 50px;
+}
+.ticket {
+  width: 100%;
+  padding: 16px 10px;
+  background: white;
+  color: #163bd5;
+  font-size: 16px;
+  font-weight: 600;
+  justify-content: center;
+  border-radius: 9px;
+}
+.ticket:hover {
+  background: #e8efff;
+  color: #1029aa;
+}
+.travel .map button:hover span {
+  color: var(--mark);
+}
+.travel .map button:hover i:not(.done, .err) {
+  background: var(--sub);
+}
+.travel .map i:last-child {
+  border-radius: 3px 3px 7px 7px;
+}
+.travel .map i:first-of-type {
+  border-radius: 7px 7px 3px 3px;
+}
+.travel + .cols {
+  margin-top: 42px;
+}
+.travel + .cols .row .num:first-child {
+  color: var(--mark);
+  font-weight: 600;
+}
+@media (max-width: 1060px) {
+  .hero {
+    --stub: 225px;
+  }
+  .flight {
+    padding: 25px;
+  }
+  .stub {
+    padding: 21px;
+  }
+  .hero h1 {
+    font-size: 3.25vw;
+    max-width: 76%;
+  }
+  .jet {
+    right: -2%;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    --stub: 207px;
+  }
+  .hero h1 {
+    max-width: 82%;
+    font-size: 3.25vw;
+  }
+  .stub {
+    padding: 16px;
+  }
+  .ticket {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .jet {
+    width: 26%;
+    right: 0;
+  }
+  .stats {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  main:is([aria-busy], :has(.hero)) {
+    padding-top: 22px;
+  }
+  .hero {
+    display: block;
+    border-radius: 14px;
+    margin-bottom: 28px;
+  }
+  .flight {
+    padding: 21px;
+  }
+  .flight-type,
+  .stats {
+    font-size: 13px;
+  }
+  .stats span + span {
+    margin-left: 12px;
+    padding-left: 12px;
+  }
+  .hero h1 {
+    font-size: clamp(23px, 6.6vw, 34px);
+    max-width: 100%;
+    margin: 24px 0;
+    line-height: 1.09;
+  }
+  .jet {
+    width: 90px;
+    height: 100px;
+    right: 6px;
+    top: -3px;
+  }
+  .stub {
+    border: 0;
+    border-top: 2px dashed #ffffff73;
+    padding: 17px 21px;
+    gap: 22px;
+    flex-direction: row;
+    height: 82px;
+  }
+  .stripes {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+  }
+  .ticket {
+    width: auto;
+    padding: 13px 15px;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .hero:before,
+  .hero:after {
+    top: auto;
+    bottom: 72px;
+    right: -10px;
+  }
+  .hero:before {
+    left: -10px;
+  }
+  .travel + .cols {
+    margin-top: 32px;
+  }
+}
+@media (max-width: 370px) {
+  .flight {
+    padding: 17px;
+  }
+  .jet {
+    width: 72px;
+    height: 77px;
+  }
+  .hero h1 {
+    font-size: 6.5vw;
+  }
+  .stub {
+    padding: 14px;
+    gap: 14px;
+  }
+  .stats span + span {
+    margin-left: 8px;
+    padding-left: 8px;
+  }
+  .stats {
+    font-size: 12px;
+  }
+}
+@media (min-width: 520px) and (max-width: 760px) {
+  .hero h1 {
+    max-width: 80%;
+    font-size: 5.2vw;
+  }
+  .jet {
+    width: 23%;
+    height: 100%;
+    right: 1%;
+  }
+}
+/* The first paint uses the same block geometry as the dashboard. */
+.boot .hero,
+.boot .travel,
+.boot .cols section {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+}
+.boot .hero {
+  background-color: #204bf3;
+}
+.boot .hero {
+  animation: paint 0.26s 0.05s ease-out both;
+}
+.boot .travel {
+  animation: paint 0.28s 0.09s ease-out both;
+}
+.boot .cols section {
+  animation: paint 0.28s 0.17s ease-out both;
+}
+.boot .cols section + section {
+  animation-delay: 0.23s;
+}
+.boot .hero:focus-within,
+.boot .travel:focus-within,
+.boot .cols section:focus-within {
+  animation: none;
+}
+@keyframes paint {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.loading {
+  position: relative;
+  z-index: 0;
+}
+.boot .skeleton {
+  animation: hideSkeleton 0.18s 0.22s both;
+}
+@keyframes hideSkeleton {
+  to {
+    opacity: 0;
+  }
+}
+.skeleton {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.skeleton div,
+.skeleton i {
+  background: var(--soft);
+  border-radius: 8px;
+  display: block;
+}
+.skeleton div {
+  height: var(--h, 250px);
+  border-radius: 18px;
+  margin-bottom: 36px;
+}
+.skeleton i {
+  height: 23px;
+  width: 25%;
+  margin-bottom: 20px;
+}
+.skeleton i:nth-child(3) {
+  width: 100%;
+  height: 80px;
+  margin-bottom: 52px;
+}
+.skeleton i:nth-child(n + 5) {
+  width: 100%;
+  height: 45px;
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .skeleton div {
+    height: var(--h, 302px);
+    margin-bottom: 28px;
+  }
+  .skeleton i:nth-child(3) {
+    height: 147px;
+  }
+}
+
+</style>
+  <script>
+try{document.documentElement.classList.toggle("dark",JSON.parse(localStorage.getItem("exam.support.v1"))?.dark??matchMedia("(prefers-color-scheme: dark)").matches)}catch{}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+</script></head>
   <body>
     <header>
       <div class="wrap flex">
         <button class="brand" onclick="go('home')">
-          <svg viewBox="0 0 36 36" fill="currentColor">
+          <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
             <path
-              d="M1 7h20l-4 6H1zM1 17h13l-4 6H1zM3 27h10L27 7h8L17 33H3z"
+              d="M1 6H19L15 12H1ZM1 15H13L9 21H1ZM3 24H12L24 6H31L15 30H3Z"
             /></svg
           >Зачёт
         </button>
-        <nav></nav>
+        <nav><button data-page="home" onclick="go('home')">Обзор</button><button data-page="list" onclick="go('list')">Билеты</button><button data-page="practice" onclick="go('practice')">Задачи</button><button data-page="review" onclick="go('review')">Повторение</button></nav>
         <div class="grow"></div>
-        <div id="icons" class="flex"></div>
+        <div id="icons" class="flex"><button id="theme" class="icon" aria-label="Сменить тему" onclick="S.dark=!S.dark;save();renderHeader()"></button><button id="preferences" class="icon" aria-label="Настройки" onclick="go('settings')"></button></div>
       </div>
     </header>
     <div class="warning" role="alert"></div>
-    <div class="wrap"><main></main></div>
+    <div class="wrap"><main aria-busy="true"><div class="loading" aria-hidden="true"><div class="skeleton"><div></div><i></i><i></i><i></i><i></i><i></i><i></i></div></div></main></div>
     <script>
       const B = [
           {
@@ -1775,26 +2036,37 @@
         numBad = () => badIds().length + badTasks().length;
       function renderHeader() {
         document.documentElement.classList.toggle("dark", S.dark);
-        $("nav").innerHTML = Object.entries({
-          home: "Обзор",
-          list: "Билеты",
-          practice: "Задачи",
-          review: "Повторение",
-        })
-          .map(
-            ([m, t]) =>
-              `<button class="${mode === m ? "on" : ""}" onclick="go('${m}')">${t}</button>`,
-          )
-          .join("");
-        $("#icons").innerHTML =
-          `<button class="icon" aria-label="Сменить тему" onclick="S.dark=!S.dark;save();renderHeader()">${svg(S.dark ? "sun" : "moon")}</button><button class="icon" aria-label="Настройки" onclick="go('settings')">${svg("more")}</button>`;
+        document.querySelectorAll("nav button").forEach(button=>{
+          const selected=button.dataset.page===mode;
+          button.classList.toggle("on",selected);
+          if(selected)button.setAttribute("aria-current","page");
+          else button.removeAttribute("aria-current");
+        });
+        const theme=$("#theme");
+        if(theme.dataset.dark!==String(S.dark)){
+          theme.innerHTML=svg(S.dark?"sun":"moon");
+          theme.dataset.dark=String(S.dark)
+        }
+        if(!$("#preferences").firstChild)$("#preferences").innerHTML=svg("more");
       }
       function page(m, html) {
         clearInterval(clock);
         mode = m;
         renderHeader();
-        main.innerHTML = html;
-        main.getAnimations().forEach((a) => a.play());
+        const first=main.hasAttribute("aria-busy")&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const skeleton=first?main.querySelector(".skeleton"):null;
+        main.classList.remove("boot");
+        main.removeAttribute("aria-busy");
+        main.innerHTML=html;
+        if(skeleton&&m==="home"){
+          main.classList.add("boot");
+          const deck=document.createElement("div");
+          deck.className="loading";
+          deck.append(skeleton);
+          main.prepend(deck);
+          skeleton.style.setProperty("--h",main.querySelector(".hero").offsetHeight+"px");
+          setTimeout(()=>{deck.remove();main.classList.remove("boot")},540)
+        }
         scrollTo(0, 0);
       }
       const back = (m, t) =>
@@ -1846,7 +2118,35 @@
           let ok = all.filter((n) => finished(n) === 3).length;
           return page(
             m,
-            `<div class="hero"><h1>Государственная поддержка предпринимательства</h1><button class="ticket" onclick="exam()"><strong>Вытянуть билет</strong><span>15 минут · 40 баллов</span><svg class="stripes" viewBox="0 0 105 20" fill="white">${Array.from({ length: 26 }, (_, j) => '<rect x="' + j * 4 + '" width="' + [1, 3, 2, 1, 2][j % 5] + '" height="20"/>').join("")}</svg><aside>${svg("arrow")}</aside></button></div><div class="flex between"><h2>Прогресс</h2><span class="num">Готово ${ok} из 20</span></div><div class="map">${all
+            `<div class="hero">
+ <div class="flight">
+  <div class="flight-type"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 17v-2l8.5-5V4c0-3.5 3-3.5 3 0v6l8.5 5v2l-8.5-2.6V19l2.5 2v1.5l-4-1-4 1V21l2.5-2v-4.6Z"/></svg>Пробный зачёт</div>
+  <h1>Государственная поддержка предпринимательства</h1>
+  <div class="stats"><span>20 билетов</span><span>15 минут</span><span>40 баллов</span></div>
+  <svg class="jet" viewBox="0 0 260 264" aria-hidden="true" fill="none">
+   <g transform="translate(137 123) rotate(37)" stroke="white">
+    <g opacity=".32"><path d="M-39 6V300 M39 6V300"/><path d="M-43 6V300 M43 6V300" stroke-width=".7"/><path d="M0 -220V350" stroke-dasharray="3 7"/></g>
+    <g fill="#4a71ff" stroke-width="1.25" stroke-linejoin="round">
+     <g id="wing">
+      <path d="M8 -24 92 30l4 -3 -1 9 -3 2 -52 -15 -31 -4Z"/>
+      <path d="M9 10 41 16 92 35 M56 20l-1 7 M74 27l-1 5 M26 13l-1 7 M37 14v8" stroke-width=".8"/>
+      <path d="M34 -6q5 -2 10 0l1 14 -2 6h-8l-2 -6Z M34 -3h10 M39 9v9"/>
+      <path d="M6 76l30 19v6L4 94Z"/>
+     </g>
+     <use href="#wing" transform="scale(-1 1)"/>
+     <path d="M0 -109C-6 -109 -11 -91 -11 -76V47Q-10 73 -4 96L0 103 4 96Q10 73 11 47V-76C11 -91 6 -109 0 -109Z"/>
+     <path d="M-7 -91q7 -7 14 0 M-7 -88q7 -7 14 0 M0 64l-1 29 1 11 1 -11Z"/>
+     <path d="M-8 -77V53 M8 -77V53" stroke-dasharray="1.25 3"/>
+    </g>
+   </g>
+  </svg>
+ </div>
+ <div class="stub">
+ <svg class="stripes" viewBox="0 0 196 45" preserveAspectRatio="none" fill="white" aria-hidden="true">${Array.from({length:49},(_,j)=>'<rect x="'+j*4+'" width="'+[1,3,2,1,1,3,1,2,3,2,1][j%11]+'" height="45"/>').join("")}</svg>
+ <button class="ticket" onclick="exam()">Вытянуть билет ${svg("arrow")}</button>
+ </div>
+</div><div class="travel"><div class="flex between"><h2>Прогресс</h2><span class="num">Готово ${ok} из 20</span></div>
+<div class="map">${all
               .map(
                 (n) =>
                   `<button onclick="ticket(${n})" aria-label="Билет ${n}, готово ${finished(n)} из 3"><span>${pad(n)}</span>${keys(
@@ -1857,7 +2157,7 @@
               )
               .join(
                 "",
-              )}</div><div class="legend flex flow"><span><i class="dot done"></i>Знаю</span><span><i class="dot err"></i>Повторить</span><span><i class="dot"></i>Не начато</span></div><div class="cols"><section><div class="flex between"><h2>Билеты</h2>${link("Все 20 " + svg("arrow"), "go('list')")}</div><div class="list">${[...new Set([S.last, ...all.filter((n) => finished(n) !== 3), ...all])].filter(Boolean).slice(0, 4).map(ticketRow).join("")}</div></section><section><h2>Тренировка</h2>${actions()}</section></div>`,
+              )}</div><div class="legend flex flow"><span><i class="dot done"></i>Знаю</span><span><i class="dot err"></i>Повторить</span><span><i class="dot"></i>Не начато</span></div></div><div class="cols"><section><div class="flex between"><h2>Билеты</h2>${link("Все 20 " + svg("arrow"), "go('list')")}</div><div class="list">${[...new Set([S.last, ...all.filter((n) => finished(n) !== 3), ...all])].filter(Boolean).slice(0, 4).map(ticketRow).join("")}</div></section><section><h2>Тренировка</h2>${actions()}</section></div>`,
           );
         }
         if (m === "list")
