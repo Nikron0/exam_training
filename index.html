@@ -139,13 +139,6 @@
         height: 100%;
         position: relative;
       }
-      nav .on:after {
-        content: "";
-        position: absolute;
-        inset: auto 0 -1px;
-        background: var(--mark);
-        height: 2px;
-      }
       .icon {
         width: 40px;
         height: 40px;
@@ -1032,26 +1025,45 @@ main:has(.terminal),main[aria-busy]{padding-top:26px}
 .flipclock{font-size:14px}
 .discipline{font-size:18px}
 }
-@media(prefers-reduced-motion:no-preference){
-.arrival .jet{animation:land .52s cubic-bezier(.2,.7,.25,1) both}
-@keyframes land{from{opacity:0;transform:translate(-23%,27%)}}
-.hero.issuing{overflow:visible;background:transparent}
-.issuing .flight{background:#204bf3;border-radius:18px 0 0 18px}
-.issuing .stub{background:#204bf3;border-radius:0 18px 18px 0;transform-origin:left bottom;animation:detach .29s ease-in both}
-@keyframes detach{to{opacity:0;transform:translateX(26px) rotate(5deg)}}
-@media(max-width:760px){
-.issuing .flight{border-radius:14px 14px 0 0}
-.issuing .stub{border-radius:0 0 14px 14px;transform-origin:top left;animation-name:detachDown}
-@keyframes detachDown{to{opacity:0;transform:translateY(25px) rotate(3deg)}}
-}
-}
 @media(min-width:761px){.completion .unit-label{display:none}}
+nav{position:relative}
+.nav-line{position:absolute;height:2px;bottom:-1px;left:0;background:var(--mark);pointer-events:none;transition:transform .28s cubic-bezier(.22,.74,.24,1),width .28s ease}
+nav button:active{transform:none}
+#theme svg{overflow:visible}
+#theme .orb,#theme .rays,#moonCut{transition:transform .4s ease;transform-origin:12px 12px}
+#theme[data-dark="false"] #moonCut{transform:translate(-8px,6px)}
+#theme[data-dark="false"] .rays{transform:rotate(-60deg) scale(0)}
+#theme[data-dark="false"] .orb{transform:scale(1.7)}
+html.eclipse::view-transition-group(root){animation:none}
+html.eclipse::view-transition-old(root),html.eclipse::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.eclipse::view-transition-new(root){animation:expand-theme 480ms cubic-bezier(.38,0,.2,1) both}
+@keyframes expand-theme{
+ from{clip-path:circle(0 at var(--cx) var(--cy))}
+ to{clip-path:circle(var(--radius) at var(--cx) var(--cy))}
+}
+html.eclipse button:not(#theme),html.eclipse a{transition:none}
+.flap .leaf{position:absolute;inset:0;display:grid;place-items:center;line-height:1;background:inherit;border-radius:inherit;pointer-events:none;backface-visibility:hidden;transform-origin:center}
+.leaf::before{content:attr(data-digit)}
+.leaf.top{clip-path:inset(0 0 50%)}
+.leaf.bottom{clip-path:inset(50% 0 0)}
+.flap:after{z-index:3}
+.morph-sheet,.morph-word{position:fixed;pointer-events:none;z-index:5;transform-origin:0 0}
+.morph-word{white-space:nowrap;line-height:normal;font-weight:600;z-index:6}
 @media(prefers-reduced-motion:no-preference){
- .boot .code .flap span{animation:flipCode 230ms 220ms backwards}
- .boot .code .flap:nth-child(2) span{animation-delay:260ms}
- .boot .code .flap:nth-child(3) span{animation-delay:300ms}
- .boot .code .flap:nth-child(4) span{animation-delay:340ms}
- @keyframes flipCode{from{transform:rotateX(-82deg);opacity:.2}}
+ .issuing .stub,.issuing .flight{transition:none}
+ .hero.issuing{background:transparent;overflow:visible}
+ .issuing .flight{background:#204bf3;border-radius:18px 0 0 18px}
+ .issuing .stub{position:relative;background:#204bf3;border-radius:0 18px 18px 0;transform-origin:left bottom;pointer-events:none}
+ .issuing .stub:after{position:absolute;inset:0;content:"";border-radius:inherit;background:linear-gradient(112deg,transparent 30%,#ffffff4d 49%,#08196355 58%,transparent 72%);background-size:310% 100%;animation:curl .41s linear both}
+ @keyframes curl{from{background-position:100%}to{background-position:0}}
+ @media(hover:hover) and (min-width:761px){
+ .hero:not(.issuing) .stub{transition:transform .22s ease,box-shadow .22s ease;transform-origin:left center;background:#204bf3}
+ .hero:not(.issuing) .stub:has(.ticket:hover){transform:perspective(750px) rotateY(-2.2deg);box-shadow:-6px 0 14px -9px #0e216a}
+ }
+ @media(max-width:760px){
+ .issuing .flight{border-radius:14px 14px 0 0}
+ .issuing .stub{border-radius:0 0 14px 14px;transform-origin:right top}
+ }
 }
 </style>
   <script>
@@ -1068,9 +1080,9 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
             /></svg
           >Зачёт
         </button>
-        <nav><button data-page="home" onclick="go('home')">Обзор</button><button data-page="list" onclick="go('list')">Билеты</button><button data-page="practice" onclick="go('practice')">Задачи</button><button data-page="review" onclick="go('review')">Повторение</button></nav>
+        <nav><span class="nav-line" aria-hidden="true" hidden></span><button data-page="home" onclick="go('home')">Обзор</button><button data-page="list" onclick="go('list')">Билеты</button><button data-page="practice" onclick="go('practice')">Задачи</button><button data-page="review" onclick="go('review')">Повторение</button></nav>
         <div class="grow"></div>
-        <div id="icons" class="flex"><button id="theme" class="icon" aria-label="Сменить тему" onclick="S.dark=!S.dark;save();renderHeader()"></button><button id="preferences" class="icon" aria-label="Настройки" onclick="go('settings')"></button></div>
+        <div id="icons" class="flex"><button id="theme" class="icon" aria-label="Сменить тему" onclick="toggleTheme()"></button><button id="preferences" class="icon" aria-label="Настройки" onclick="go('settings')"></button></div>
       </div>
     </header>
     <div class="warning" role="alert"></div>
@@ -2129,6 +2141,189 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         badIds = () => ids.filter((i) => state(i) === "err"),
         badTasks = () => all.filter((i) => state("p" + i) === "err"),
         numBad = () => badIds().length + badTasks().length;
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+      const easing="cubic-bezier(.2,.76,.22,1)";
+      function animate(el, frames, duration, delay=0, curve=easing){
+        if(!el || reduced.matches)return;
+        return el.animate(frames,{duration,delay,easing:curve,fill:"backwards"});
+      }
+
+      // Keep the indicator aligned with the actual tab widths in both layouts.
+      function positionLine(){
+        const bar=$(".nav-line"),tab=$("nav .on");
+        if(!tab||!tab.offsetWidth){bar.hidden=true;return}
+        bar.hidden=false;
+        bar.style.width=tab.offsetWidth+"px";
+        bar.style.transform="translateX("+tab.offsetLeft+"px)";
+      }
+      new ResizeObserver(positionLine).observe($("nav"));
+      document.fonts.ready.then(positionLine);
+
+      function themeIcon(){
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <defs><mask id="phase" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <rect width="24" height="24" fill="white" stroke="none"/>
+        <circle id="moonCut" cx="25" cy="1" r="8" fill="black" stroke="none"/></mask></defs>
+        <circle class="orb" cx="12" cy="12" r="5.3" fill="currentColor" stroke="none" mask="url(#phase)"/>
+        <path class="rays" d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>`;
+      }
+      let eclipse;
+      function toggleTheme(){
+        const root=document.documentElement;
+        const change=()=>{S.dark=!S.dark;save();renderHeader()};
+        if(reduced.matches||!document.startViewTransition){change();return}
+        eclipse?.skipTransition();
+        const rect=$("#theme").getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+        root.style.setProperty("--cx",x+"px");
+        root.style.setProperty("--cy",y+"px");
+        root.style.setProperty("--radius",Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)))+2+"px");
+        root.classList.add("eclipse");
+        const t=eclipse=document.startViewTransition(change);
+        t.ready.catch(()=>{});
+        t.finished.finally(()=>{if(eclipse===t){eclipse=null;root.classList.remove("eclipse")}});
+      }
+
+      // The fixed lower leaf holds the previous glyph until the upper leaf lands.
+      function flip(cell,value,delay=0,opening=false){
+        const face=cell.firstElementChild,old=opening?"":face.textContent;
+        if(value===old)return;
+        face.textContent=value;
+        cell.querySelectorAll(".leaf").forEach(el=>el.remove());
+        if(reduced.matches)return;
+        function leaf(cls,digit){
+          const part=document.createElement("i");
+          part.className="leaf "+cls;
+          part.setAttribute("aria-hidden","true");
+          part.dataset.digit=digit;
+          cell.append(part);
+          return part;
+        }
+        const base=leaf("bottom",old),top=leaf("top",old),bottom=leaf("bottom",value);
+        const first=animate(top,[{transform:"rotateX(0)"},{transform:"rotateX(-90deg)",filter:"brightness(.58)"}],138,delay,"ease-in");
+        first.onfinish=()=>top.remove();
+        const last=animate(bottom,[{transform:"rotateX(90deg)",filter:"brightness(.6)"},{transform:"rotateX(0)",filter:"brightness(1)"}],168,delay+135,"ease-out");
+        last.onfinish=()=>{base.remove();bottom.remove();top.remove()};
+      }
+      function startBoard(offset){
+        for(const group of [".flipclock",".code"])
+          document.querySelectorAll(group+" .flap").forEach((el,i)=>flip(el,el.textContent,offset+i*52,true));
+      }
+
+      // Capture the three words independently so that wrapping may change.
+      function geometry(){
+        const box=$("main .hero")||$(".departure"),title=$("main .hero h1")||$(".discipline");
+        if(!box||!title||!title.firstChild)return;
+        const rect=box.getBoundingClientRect();
+        if(rect.bottom<0 ||rect.top>innerHeight)return;
+        const style=getComputedStyle(title),range=document.createRange(),words=[];
+        for(const match of title.textContent.matchAll(/\S+/g)){
+          range.setStart(title.firstChild,match.index);
+          range.setEnd(title.firstChild,match.index+match[0].length);
+          words.push({text:match[0],rect:range.getBoundingClientRect()});
+        }
+        return {rect,words,size:parseFloat(style.fontSize),tracking:style.letterSpacing,color:style.color};
+      }
+      function morph(from,forward){
+        const to=geometry();
+        if(!to||!from||to.words.length!==from.words.length)return;
+        const a=from.rect,b=to.rect;
+        const layer=document.createElement("div");
+        layer.setAttribute("aria-hidden","true");
+        layer.style.pointerEvents="none";
+        document.body.append(layer);
+        function overlay(cls,rect){
+          const el=document.createElement("div");
+          el.className=cls;
+          Object.assign(el.style,{left:rect.left+"px",top:rect.top+"px"});
+          layer.append(el);
+          return el;
+        }
+        const sheet=overlay("morph-sheet",b);
+        Object.assign(sheet.style,{width:b.width+"px",height:b.height+"px"});
+        const delta=(p,q)=>"translate("+(p.left-q.left)+"px,"+(p.top-q.top)+"px)";
+        const light=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+        const blue="#204bf3";
+        const opts={duration:440,easing:"cubic-bezier(.4,0,.15,1)",fill:"both"};
+        sheet.animate([
+          {transform:delta(a,b)+" scale("+a.width/b.width+","+a.height/b.height+")",backgroundColor:forward?light:blue,borderRadius:forward?"6px":"18px"},
+          {transform:"none",backgroundColor:forward?blue:light,borderRadius:forward?"18px":"6px"}
+        ],opts);
+        to.words.forEach((word,i)=>{
+          const el=overlay("morph-word",word.rect),prev=from.words[i].rect;
+          el.textContent=word.text;
+          Object.assign(el.style,{fontSize:to.size+"px",letterSpacing:to.tracking});
+          el.style.top=(word.rect.top+(word.rect.height-el.getBoundingClientRect().height)/2)+"px";
+          el.animate([{transform:delta(prev,word.rect)+" scale("+from.size/to.size+")",color:from.color},
+            {transform:"none",color:to.color}],opts);
+        });
+        const fade=[{opacity:0},{opacity:1}];
+        const shown=forward?$(".hero"):$(".departure");
+        animate(shown,fade,160,365);
+        for(const sibling of main.children){
+          if(!sibling.contains(shown))animate(sibling,fade,250,180);
+        }
+        if(forward){
+          animate($(".jet"),[{opacity:0,transform:"translate(-20%,24%)"},{opacity:.85,transform:"none"}],390,315);
+          animate($(".stub"),[{opacity:0,transform:"translateX(-8px)"},{opacity:1,transform:"none"}],240,355);
+        }
+        const end=animate(layer,[{opacity:1},{opacity:0}],160,370);
+        end.onfinish=()=>layer.remove();
+        layer.className="journey-layer";
+      }
+
+      function issueTicket(button){
+        const pass=button.closest(".hero");
+        if(pass.classList.contains("issuing"))return;
+        if(reduced.matches)return exam();
+        const vertical=matchMedia("(max-width:760px)").matches;
+        const stub=pass.querySelector(".stub");
+        pass.classList.add("issuing");
+        const frames=[];
+        for(let i=0;i<=12;i++){
+          const f=i/12,cut=100*f,open=16*f;
+          // A triangular opening travels down the perforation or across it on mobile.
+          frames.push({offset:f*.62,
+            clipPath:vertical?
+              `polygon(0 ${open}px,${cut}% 0,100% 0,100% 100%,0 100%)`:
+              `polygon(${open}px 0,100% 0,100% 100%,0 100%,0 ${cut}%)`,
+            transform:vertical?`perspective(700px) rotateX(${-6*f}deg) rotate(${-2*f}deg)`:`perspective(700px) rotateY(${-9*f}deg) rotate(${2*f}deg)`,
+            opacity:1});
+        }
+        frames.push({...frames.at(-1),offset:1,opacity:0,transform:vertical?"translateY(60px) rotate(-6deg)":"translateX(64px) rotate(8deg)"});
+        stub.animate(frames,{duration:405,easing:"linear",fill:"forwards"});
+        for(const el of main.children){
+          if(el!==pass)el.animate([{opacity:1},{opacity:0}],{duration:225,delay:125,fill:"forwards"});
+        }
+        const bounds=pass.getBoundingClientRect();
+        // A solid sheet uncovers the exam without superimposing the two headings.
+        pass.animate([
+          {clipPath:"inset(-50px -90px -100px -20px round 14px)",transform:"translateY(0)"},
+          {clipPath:"inset(-50px -90px 0 -20px round 14px)",transform:"translateY(-5px)",offset:.34},
+          {clipPath:"inset(0 -90px 100% -20px round 14px)",transform:"translateY(-24px)"}
+        ],{delay:300,duration:245,fill:"forwards",easing:"ease-in-out"});
+        setTimeout(()=>{
+          if(!pass.isConnected)return;
+          const {left:x,top:y,width:w,height:h}=bounds;
+          exam();
+          if(reduced.matches)return;
+          pass.inert=true;
+          Object.assign(pass.style,{position:"fixed",left:x+"px",top:y+"px",width:w+"px",height:h+"px",zIndex:4,pointerEvents:"none"});
+          const ghost=document.createElement("div");
+          ghost.inert=true;
+          ghost.className="ticket-ghost";
+          document.body.append(ghost);
+          ghost.append(pass);
+          setTimeout(()=>ghost.remove(),230);
+        },350);
+      }
+      function showExam(){
+        const reveal=(el,delay,distance=14)=>animate(el,[{opacity:0,transform:"translateY("+distance+"px)"},{opacity:1,transform:"none"}],240,delay);
+        reveal($(".timer"),105,5);
+        reveal($("main h1"),75,18);
+        main.querySelectorAll(".block").forEach((el,i)=>reveal(el,130+i*48));
+        reveal($("main .primary"),235);
+      }
+
       function renderHeader() {
         document.documentElement.classList.toggle("dark", S.dark);
         document.querySelectorAll("nav button").forEach(button=>{
@@ -2138,15 +2333,18 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
           else button.removeAttribute("aria-current");
         });
         const theme=$("#theme");
-        if(theme.dataset.dark!==String(S.dark)){
-          theme.innerHTML=svg(S.dark?"sun":"moon");
-          theme.dataset.dark=String(S.dark)
-        }
+        if(!theme.firstChild)theme.innerHTML=themeIcon();
+        theme.dataset.dark=String(S.dark);
+        theme.setAttribute("aria-label",S.dark?"Включить светлую тему":"Включить тёмную тему");
         if(!$("#preferences").firstChild)$("#preferences").innerHTML=svg("more");
       }
       function page(m, html) {
         clearInterval(clock);
-        main.classList.toggle("arrival",mode==="platform"&&m==="home");
+        eclipse?.skipTransition();
+        document.querySelector(".journey-layer")?.remove();document.querySelector(".ticket-ghost")?.remove();
+        const forward=mode==="platform"&&m==="home";
+        const reverse=m==="platform"&&!!$(".hero")&&!$(".issuing");
+        const from=(forward||reverse)&&!reduced.matches?geometry():null;
         mode = m;
         if(m==="platform")clock=setInterval(updateBoardTime,1000);
         document.title="Зачёт · "+(m==="platform"?"Мои предметы":m==="settings"?"Настройки":"Господдержка предпринимательства");
@@ -2166,6 +2364,13 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
           setTimeout(()=>{deck.remove();main.classList.remove("boot")},640)
         }
         scrollTo(0, 0);
+        positionLine();
+        if(m==="platform")startBoard(first?205:reverse?370:40);
+        if(from)morph(from,forward);
+        else if(m==="exam"&&$(".timer"))showExam();
+        else if(!first&&!reduced.matches&&m!=="platform"&&m!=="exam"){
+          for(const el of main.children)animate(el,[{opacity:.35},{opacity:1}],160);
+        }
       }
       const back = (m, t) =>
           `<button class="back" onclick="go('${m}')">${svg("back")}${t}</button>`,
@@ -2225,12 +2430,9 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         if(next===display.dateTime)return;
         display.dateTime=next;
         display.setAttribute("aria-label","Местное время "+next);
-        display.querySelectorAll(".flap span").forEach((el,i)=>{
+        display.querySelectorAll(".flap").forEach((el,i)=>{
           const digit=next.replace(":","")[i];
-          if(el.textContent===digit)return;
-          el.textContent=digit;
-          if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
-            el.animate([{transform:"rotateX(85deg)"},{transform:"rotateX(0deg)"}],{duration:280,easing:"ease-out"});
+          flip(el,digit,i*40);
         });
       }
       function departure(course) {
@@ -2257,13 +2459,6 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         ${all.includes(S.last)?`<section class="recent"><h2>Последний билет</h2><div class="list">${ticketRow(S.last)}</div></section>`:""}`;
       }
 
-      function issueTicket(button){
-        const pass=button.closest(".hero");
-        if(pass.classList.contains("issuing"))return;
-        if(matchMedia("(prefers-reduced-motion: reduce)").matches)return exam();
-        pass.classList.add("issuing");
-        setTimeout(()=>{if(pass.isConnected)exam()},290);
-      }
       let platformSettings = false;
       function go(m) {
         if (
