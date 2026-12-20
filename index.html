@@ -2258,15 +2258,22 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
         });
         const fade=[{opacity:0},{opacity:1}];
         const shown=forward?$(".hero"):$(".departure");
-        animate(shown,fade,160,365);
+        // Keep the blue background opaque while the transition layer dissolves.
+        if(forward) animate(shown,fade,55,385,"linear");
+        else animate(shown,fade,160,365);
         for(const sibling of main.children){
           if(!sibling.contains(shown))animate(sibling,fade,250,180);
         }
         if(forward){
-          animate($(".jet"),[{opacity:0,transform:"translate(-20%,24%)"},{opacity:.85,transform:"none"}],390,315);
+          const jet=$(".jet");
+          const start=540;
+          animate(jet,[{opacity:0},{opacity:.85}],650,start,"cubic-bezier(.36,0,.54,1)");
+          animate(jet,[{transform:"translate(-16%,20%)"},{transform:"translate(0,0)"}],900,start,"cubic-bezier(.28,.12,.22,1)");
           animate($(".stub"),[{opacity:0,transform:"translateX(-8px)"},{opacity:1,transform:"none"}],240,355);
         }
-        const end=animate(layer,[{opacity:1},{opacity:0}],160,370);
+        const end=layer.animate([{opacity:1},{opacity:0}],{
+          duration:forward?100:160,delay:forward?440:370,easing:easing,fill:"both"
+        });
         end.onfinish=()=>layer.remove();
         layer.className="journey-layer";
       }
